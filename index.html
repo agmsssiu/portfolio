@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGMSS — Premium Web Development</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fdf9ef', 100: '#f5e6c8', 200: '#e8d5a3',
+                            300: '#d4b978', 400: '#c9a96e', 500: '#b8924a',
+                            600: '#a07d3a', 700: '#856630', 800: '#6b5028', 900: '#503c1e',
+                        },
+                        dark: {
+                            50: '#1a1a1a', 100: '#141414', 200: '#111111',
+                            300: '#0d0d0d', 400: '#0a0a0a', 500: '#080808',
+                            600: '#050505', 700: '#030303', 800: '#020202', 900: '#000000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { font-family: 'DM Sans', sans-serif; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .gradient-gold { background: linear-gradient(135deg, #c9a96e, #e8d5a3, #c9a96e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-gold-bg { background: linear-gradient(135deg, #c9a96e, #b8924a); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+        .luxury-card { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease; }
+        .luxury-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(201, 169, 110, 0.08); border-color: rgba(201, 169, 110, 0.2); }
+        .gold-glow { box-shadow: 0 0 40px rgba(201, 169, 110, 0.15); }
+        .navbar-scrolled { background: rgba(5, 5, 5, 0.92) !important; backdrop-filter: blur(24px) saturate(180%); border-bottom: 1px solid rgba(201, 169, 110, 0.08); }
+        .gold-line { width: 60px; height: 1px; background: linear-gradient(90deg, #c9a96e, transparent); }
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after { content: ''; position: absolute; top: -50%; left: -100%; width: 40%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transform: skewX(-15deg); transition: left 0.6s ease; }
+        .btn-shine:hover::after { left: 120%; }
+        .luxury-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.2), transparent); }
+        .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.03) 0%, transparent 70%); pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: opacity 0.3s ease; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #c9a96e, #856630); border-radius: 3px; }
+        .particle { position: absolute; width: 2px; height: 2px; background: rgba(201, 169, 110, 0.3); border-radius: 50%; animation: float linear infinite; }
+        @keyframes float { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) translateX(50px); opacity: 0; } }
+        .project-image { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .project-card:hover .project-image { transform: scale(1.05); }
+        ::selection { background: rgba(201, 169, 110, 0.3); color: #fff; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-dark-600 text-white antialiased overflow-x-hidden">
+
+<div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 py-5 flex items-center justify-between">
+        <a href="#" class="text-2xl font-bold font-serif gradient-gold tracking-wider">AGMSS</a>
+        <div class="hidden md:flex items-center gap-10">
+            <a href="#about" class="text-gray-500 hover:text-gold-300 transition-colors duration-300 text-[13px] uppercase tracking-[0.15em]">About</a>
+            <a href="#services" class="text-gray-500 hover:text-gold-300 transition-colors duration-300 text-[13px] uppercase tracking-[0.15em]">Services</a>
+            <a href="#projects" class="text-gray-500 hover:text-gold-300 transition-colors duration-300 text-[13px] uppercase tracking-[0.15em]">Work</a>
+            <a href="#pricing" class="text-gray-500 hover:text-gold-300 transition-colors duration-300 text-[13px] uppercase tracking-[0.15em]">Pricing</a>
+            <a href="#contact" class="btn-shine gradient-gold-bg text-dark-900 font-semibold px-6 py-2.5 rounded-full text-[13px] uppercase tracking-[0.1em] transition-all duration-300 hover:shadow-lg hover:shadow-gold-400/20">Let's Talk</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-gold-300">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-dark-500/95 backdrop-blur-2xl border-t border-gold-400/10">
+        <div class="px-6 py-6 flex flex-col gap-5">
+            <a href="#about" class="text-gray-400 hover:text-gold-300 text-sm uppercase tracking-[0.15em]">About</a>
+            <a href="#services" class="text-gray-400 hover:text-gold-300 text-sm uppercase tracking-[0.15em]">Services</a>
+            <a href="#projects" class="text-gray-400 hover:text-gold-300 text-sm uppercase tracking-[0.15em]">Work</a>
+            <a href="#pricing" class="text-gray-400 hover:text-gold-300 text-sm uppercase tracking-[0.15em]">Pricing</a>
+            <a href="#contact" class="gradient-gold-bg text-dark-900 font-semibold px-6 py-3 rounded-full text-sm text-center uppercase tracking-[0.1em]">Start today</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+    <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+    <div class="absolute inset-0">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gold-400/[0.03] rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-600 to-transparent"></div>
+    </div>
+    <div class="relative max-w-5xl mx-auto text-center">
+        <div class="reveal inline-flex items-center gap-3 border border-gold-400/20 rounded-full px-5 py-2 mb-10 bg-dark-400/50 backdrop-blur-sm">
+            <span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse"></span>
+            <span class="text-[13px] text-gold-200/60 uppercase tracking-[0.15em]">Available for Projects</span>
+        </div>
+        <h1 class="reveal reveal-delay-1 font-serif text-5xl md:text-7xl lg:text-[5.5rem] font-light leading-[1.1] mb-8 tracking-tight">
+            Crafting Digital<br>
+            <span class="gradient-gold font-medium italic">Experiences</span><br>
+            <span class="text-gray-400">with Precision</span>
+        </h1>
+        <p class="reveal reveal-delay-2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-12 leading-relaxed font-light">
+            I'm <span class="text-gold-300 font-medium">AGMSS</span> — a web developer creating refined, high-performance websites for businesses that demand excellence.
+        </p>
+        <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center mb-20">
+            <a href="#projects" class="btn-shine gradient-gold-bg text-dark-900 font-semibold px-10 py-4 rounded-full transition-all duration-300 text-sm uppercase tracking-[0.12em] hover:shadow-xl hover:shadow-gold-400/20">View My Work</a>
+            <a href="#contact" class="border border-gold-400/20 hover:border-gold-400/40 text-gold-200 font-medium px-10 py-4 rounded-full transition-all duration-500 text-sm uppercase tracking-[0.12em] hover:bg-gold-400/5">Get In Touch</a>
+        </div>
+        <div class="reveal reveal-delay-4 flex flex-wrap justify-center gap-12 md:gap-20">
+            <div class="text-center">
+                <div class="text-3xl md:text-4xl font-serif font-light text-gold-300">2+</div>
+                <div class="text-[11px] text-gray-600 mt-2 uppercase tracking-[0.2em]">Years Experience</div>
+            </div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-gold-400/20 to-transparent hidden md:block"></div>
+            <div class="text-center">
+                <div class="text-3xl md:text-4xl font-serif font-light text-gold-300">24h</div>
+                <div class="text-[11px] text-gray-600 mt-2 uppercase tracking-[0.2em]">Response Time</div>
+            </div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-gold-400/20 to-transparent hidden md:block"></div>
+            <div class="text-center">
+                <div class="text-3xl md:text-4xl font-serif font-light text-gold-300">100%</div>
+                <div class="text-[11px] text-gray-600 mt-2 uppercase tracking-[0.2em]">Custom Built</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- ABOUT -->
+<section id="about" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div>
+                <div class="reveal">
+                    <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">About</span>
+                    <div class="gold-line mt-4 mb-8"></div>
+                </div>
+                <h2 class="reveal reveal-delay-1 text-3xl md:text-4xl lg:text-5xl font-serif font-light leading-tight mb-8">
+                    Turning Vision<br>Into <span class="italic gradient-gold">Digital Art</span>
+                </h2>
+                <p class="reveal reveal-delay-2 text-gray-500 leading-[1.8] mb-5 font-light">
+                    With over two years of dedicated experience, I've refined my craft to deliver websites that are not merely functional — they're experiences. Every pixel, every interaction is intentional.
+                </p>
+                <p class="reveal reveal-delay-3 text-gray-500 leading-[1.8] mb-10 font-light">
+                    My philosophy is rooted in simplicity and elegance. I listen to your vision, understand your audience, and deliver with precision and speed. No clutter. No compromise. Just excellence.
+                </p>
+                <div class="grid grid-cols-2 gap-5">
+                    <div class="reveal reveal-delay-2 flex items-center gap-4 p-4 rounded-xl bg-dark-400/50 border border-white/[0.03]">
+                        <div class="w-10 h-10 rounded-lg bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="zap" class="w-4 h-4 text-gold-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-400 font-light">Fast Delivery</span>
+                    </div>
+                    <div class="reveal reveal-delay-3 flex items-center gap-4 p-4 rounded-xl bg-dark-400/50 border border-white/[0.03]">
+                        <div class="w-10 h-10 rounded-lg bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-400 font-light">Clear Communication</span>
+                    </div>
+                    <div class="reveal reveal-delay-4 flex items-center gap-4 p-4 rounded-xl bg-dark-400/50 border border-white/[0.03]">
+                        <div class="w-10 h-10 rounded-lg bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="code" class="w-4 h-4 text-gold-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-400 font-light">Clean Code</span>
+                    </div>
+                    <div class="reveal reveal-delay-5 flex items-center gap-4 p-4 rounded-xl bg-dark-400/50 border border-white/[0.03]">
+                        <div class="w-10 h-10 rounded-lg bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-gold-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-400 font-light">Fully Responsive</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <div class="relative">
+                    <div class="w-full aspect-[4/5] rounded-2xl bg-dark-300 border border-white/[0.04] flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent"></div>
+                        <div class="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-transparent via-gold-400/10 to-transparent"></div>
+                        <div class="absolute top-0 bottom-0 right-0 w-px bg-gradient-to-b from-transparent via-gold-400/10 to-transparent"></div>
+                        <div class="text-center relative z-10">
+                            <div class="text-7xl md:text-8xl font-serif font-light gradient-gold leading-none">AG</div>
+                            <div class="text-[11px] text-gray-600 mt-4 uppercase tracking-[0.4em]">AGMSS</div>
+                            <div class="gold-line mx-auto mt-4"></div>
+                        </div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-gold-400/[0.04] rounded-full blur-[60px]"></div>
+                    </div>
+                    <div class="absolute -top-3 -right-3 w-6 h-6 border border-gold-400/30 rounded-sm rotate-45"></div>
+                    <div class="absolute -bottom-3 -left-3 w-6 h-6 border border-gold-400/20 rounded-sm rotate-45"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- SERVICES -->
+<section id="services" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20">
+            <div class="reveal">
+                <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">Services</span>
+                <div class="gold-line mx-auto mt-4 mb-8"></div>
+            </div>
+            <h2 class="reveal reveal-delay-1 text-3xl md:text-4xl lg:text-5xl font-serif font-light">What I <span class="italic gradient-gold">Create</span></h2>
+            <p class="reveal reveal-delay-2 text-gray-500 mt-5 max-w-lg mx-auto font-light">Bespoke digital solutions crafted with meticulous attention to detail.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="reveal reveal-delay-1 luxury-card bg-dark-400/60 border border-white/[0.04] rounded-2xl p-7 group">
+                <div class="w-12 h-12 rounded-xl bg-gold-400/[0.08] flex items-center justify-center mb-6">
+                    <i data-lucide="layout" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Landing Pages</h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-light">Elegant, high-converting pages that captivate visitors from the first scroll.</p>
+            </div>
+            <div class="reveal reveal-delay-2 luxury-card bg-dark-400/60 border border-white/[0.04] rounded-2xl p-7 group">
+                <div class="w-12 h-12 rounded-xl bg-gold-400/[0.08] flex items-center justify-center mb-6">
+                    <i data-lucide="user" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Portfolio Sites</h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-light">Refined portfolios that elevate your personal brand and showcase your artistry.</p>
+            </div>
+            <div class="reveal reveal-delay-3 luxury-card bg-dark-400/60 border border-white/[0.04] rounded-2xl p-7 group">
+                <div class="w-12 h-12 rounded-xl bg-gold-400/[0.08] flex items-center justify-center mb-6">
+                    <i data-lucide="globe" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Custom Websites</h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-light">Fully bespoke websites tailored to your unique brand identity and vision.</p>
+            </div>
+            <div class="reveal reveal-delay-4 luxury-card bg-dark-400/60 border border-white/[0.04] rounded-2xl p-7 group">
+                <div class="w-12 h-12 rounded-xl bg-gold-400/[0.08] flex items-center justify-center mb-6">
+                    <i data-lucide="rocket" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">SaaS Websites</h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-light">Sophisticated SaaS pages and dashboards that inspire confidence and trust.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20">
+            <div class="reveal">
+                <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">Portfolio</span>
+                <div class="gold-line mx-auto mt-4 mb-8"></div>
+            </div>
+            <h2 class="reveal reveal-delay-1 text-3xl md:text-4xl lg:text-5xl font-serif font-light">Selected <span class="italic gradient-gold">Work</span></h2>
+            <p class="reveal reveal-delay-2 text-gray-500 mt-5 max-w-lg mx-auto font-light">Sample projects demonstrating the caliber of work I deliver. Click any card to view live preview.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <a href="samples/saas.html" target="_blank" class="reveal reveal-delay-1 luxury-card project-card group block">
+                <div class="relative overflow-hidden rounded-2xl border border-white/[0.04] bg-dark-300">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#1a1510] to-[#0d0b08] flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gold-400/10 to-transparent opacity-60"></div>
+                        <div class="text-center relative z-10 project-image">
+                            <i data-lucide="bar-chart-3" class="w-10 h-10 text-gold-300/60 mx-auto mb-3"></i>
+                            <span class="text-gold-200/40 text-xs uppercase tracking-[0.2em]">SaaS Dashboard</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-gold-400/90 backdrop-blur-md text-[10px] px-3 py-1 rounded-full text-dark-900 font-bold uppercase tracking-[0.15em]">Live Preview</div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-medium">AnalyticsPro</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light leading-relaxed">SaaS analytics dashboard with modern interface, real-time data visualization, and elegant pricing.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">React</span>
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="samples/photography.html" target="_blank" class="reveal reveal-delay-2 luxury-card project-card group block">
+                <div class="relative overflow-hidden rounded-2xl border border-white/[0.04] bg-dark-300">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#15101a] to-[#0a080d] flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-400/10 to-transparent opacity-60"></div>
+                        <div class="text-center relative z-10 project-image">
+                            <i data-lucide="camera" class="w-10 h-10 text-purple-300/60 mx-auto mb-3"></i>
+                            <span class="text-purple-200/40 text-xs uppercase tracking-[0.2em]">Portfolio</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-gold-400/90 backdrop-blur-md text-[10px] px-3 py-1 rounded-full text-dark-900 font-bold uppercase tracking-[0.15em]">Live Preview</div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-medium">LensFlow Studio</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light leading-relaxed">Minimalist photography portfolio with immersive gallery, fluid transitions, and booking system.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">HTML</span>
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="samples/coffee.html" target="_blank" class="reveal reveal-delay-3 luxury-card project-card group block">
+                <div class="relative overflow-hidden rounded-2xl border border-white/[0.04] bg-dark-300">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#1a1510] to-[#0d0a06] flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-amber-400/10 to-transparent opacity-60"></div>
+                        <div class="text-center relative z-10 project-image">
+                            <i data-lucide="coffee" class="w-10 h-10 text-amber-300/60 mx-auto mb-3"></i>
+                            <span class="text-amber-200/40 text-xs uppercase tracking-[0.2em]">Business</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-gold-400/90 backdrop-blur-md text-[10px] px-3 py-1 rounded-full text-dark-900 font-bold uppercase tracking-[0.15em]">Live Preview</div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-medium">Brew & Bean</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light leading-relaxed">Artisanal coffee shop website featuring curated menu display, ambiance gallery, and reservations.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">HTML</span>
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="samples/startup.html" target="_blank" class="reveal reveal-delay-1 luxury-card project-card group block">
+                <div class="relative overflow-hidden rounded-2xl border border-white/[0.04] bg-dark-300">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0d1510] to-[#060d0a] flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/10 to-transparent opacity-60"></div>
+                        <div class="text-center relative z-10 project-image">
+                            <i data-lucide="rocket" class="w-10 h-10 text-emerald-300/60 mx-auto mb-3"></i>
+                            <span class="text-emerald-200/40 text-xs uppercase tracking-[0.2em]">Startup</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-gold-400/90 backdrop-blur-md text-[10px] px-3 py-1 rounded-full text-dark-900 font-bold uppercase tracking-[0.15em]">Live Preview</div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-medium">LaunchPad AI</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light leading-relaxed">Tech startup landing page with feature showcases, testimonials, and investor-ready presentation.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">Next.js</span>
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="samples/devmark.html" target="_blank" class="reveal reveal-delay-2 luxury-card project-card group block">
+                <div class="relative overflow-hidden rounded-2xl border border-white/[0.04] bg-dark-300">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#1a1015] to-[#0d060a] flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-rose-400/10 to-transparent opacity-60"></div>
+                        <div class="text-center relative z-10 project-image">
+                            <i data-lucide="pen-tool" class="w-10 h-10 text-rose-300/60 mx-auto mb-3"></i>
+                            <span class="text-rose-200/40 text-xs uppercase tracking-[0.2em]">Personal Brand</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-gold-400/90 backdrop-blur-md text-[10px] px-3 py-1 rounded-full text-dark-900 font-bold uppercase tracking-[0.15em]">Live Preview</div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-medium">DevMark Portfolio</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light leading-relaxed">Personal brand website with integrated blog, curated links, and newsletter subscription.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">React</span>
+                            <span class="text-[10px] bg-gold-400/[0.06] border border-gold-400/10 px-3 py-1 rounded-full text-gold-300/60 uppercase tracking-wider">CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <div class="reveal reveal-delay-3 luxury-card">
+                <div class="h-full rounded-2xl border border-dashed border-gold-400/15 flex items-center justify-center p-8 bg-dark-400/30 min-h-[380px] group hover:border-gold-400/30 transition-all duration-500">
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-gold-400/[0.06] flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-400/[0.12] transition-colors duration-500">
+                            <i data-lucide="plus" class="w-7 h-7 text-gold-400/60"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-medium mb-2">Your Project</h3>
+                        <p class="text-gray-500 text-sm mb-5 font-light">Let's create something extraordinary together.</p>
+                        <a href="#contact" class="text-gold-400 text-sm font-medium hover:text-gold-300 transition-colors duration-300 tracking-wide">Start a Project <span class="ml-1">→</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- PROCESS -->
+<section class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20">
+            <div class="reveal">
+                <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">Process</span>
+                <div class="gold-line mx-auto mt-4 mb-8"></div>
+            </div>
+            <h2 class="reveal reveal-delay-1 text-3xl md:text-4xl lg:text-5xl font-serif font-light">How I <span class="italic gradient-gold">Work</span></h2>
+            <p class="reveal reveal-delay-2 text-gray-500 mt-5 max-w-lg mx-auto font-light">A refined process designed for clarity and exceptional results.</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-8 lg:gap-6">
+            <div class="reveal reveal-delay-1 text-center group">
+                <div class="w-16 h-16 rounded-2xl bg-dark-300 border border-gold-400/10 flex items-center justify-center mx-auto mb-5 group-hover:border-gold-400/30 transition-all duration-500">
+                    <span class="text-gold-400/80 font-serif text-xl font-light">01</span>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Discovery</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">We discuss your vision, goals, and audience. I ask the right questions to understand your brand deeply.</p>
+            </div>
+            <div class="reveal reveal-delay-2 text-center group">
+                <div class="w-16 h-16 rounded-2xl bg-dark-300 border border-gold-400/10 flex items-center justify-center mx-auto mb-5 group-hover:border-gold-400/30 transition-all duration-500">
+                    <span class="text-gold-400/80 font-serif text-xl font-light">02</span>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Design</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">I craft a visual direction that aligns with your brand, sharing previews for your approval before proceeding.</p>
+            </div>
+            <div class="reveal reveal-delay-3 text-center group">
+                <div class="w-16 h-16 rounded-2xl bg-dark-300 border border-gold-400/10 flex items-center justify-center mx-auto mb-5 group-hover:border-gold-400/30 transition-all duration-500">
+                    <span class="text-gold-400/80 font-serif text-xl font-light">03</span>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Develop</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">Clean, performant code brings the design to life — responsive, fast, and flawless across every device.</p>
+            </div>
+            <div class="reveal reveal-delay-4 text-center group">
+                <div class="w-16 h-16 rounded-2xl bg-dark-300 border border-gold-400/10 flex items-center justify-center mx-auto mb-5 group-hover:border-gold-400/30 transition-all duration-500">
+                    <span class="text-gold-400/80 font-serif text-xl font-light">04</span>
+                </div>
+                <h3 class="font-serif text-lg font-medium mb-3">Deliver</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">Your website launches. I ensure everything is perfect and you're completely satisfied with the result.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- PRICING -->
+<section id="pricing" class="py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-20">
+            <div class="reveal">
+                <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">Investment</span>
+                <div class="gold-line mx-auto mt-4 mb-8"></div>
+            </div>
+            <h2 class="reveal reveal-delay-1 text-3xl md:text-4xl lg:text-5xl font-serif font-light">Transparent <span class="italic gradient-gold">Pricing</span></h2>
+            <p class="reveal reveal-delay-2 text-gray-500 mt-5 max-w-lg mx-auto font-light">One-time investment. No recurring fees. No hidden costs.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="reveal reveal-delay-1 luxury-card bg-dark-400/40 border border-white/[0.04] rounded-2xl p-8 lg:p-9">
+                <div class="text-[11px] text-gray-500 uppercase tracking-[0.25em] mb-4">Starter</div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-4xl font-serif font-light text-white">$300</span>
+                </div>
+                <p class="text-[11px] text-gray-600 uppercase tracking-[0.2em] mb-8">One-time payment</p>
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent mb-8"></div>
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Single landing page</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Mobile responsive</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Contact form</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>3–5 day delivery</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>1 revision round</li>
+                </ul>
+                <a href="#contact" class="block text-center border border-gold-400/20 hover:border-gold-400/40 text-gold-200 font-medium px-6 py-3.5 rounded-full transition-all duration-500 text-sm uppercase tracking-[0.1em] hover:bg-gold-400/5">Get Started</a>
+            </div>
+            <div class="reveal reveal-delay-2 luxury-card bg-dark-400/40 border border-gold-400/20 rounded-2xl p-8 lg:p-9 relative gold-glow">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 gradient-gold-bg text-dark-900 text-[10px] font-bold px-5 py-1.5 rounded-full uppercase tracking-[0.2em]">Popular</div>
+                <div class="text-[11px] text-gold-400 uppercase tracking-[0.25em] mb-4">Standard</div>
+                <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-4xl font-serif font-light text-white">$500</span>
+                    <span class="text-gray-600 text-sm font-light">– $750</span>
+                </div>
+                <p class="text-[11px] text-gray-600 uppercase tracking-[0.2em] mb-8">One-time payment</p>
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent mb-8"></div>
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Multi-page website (2–3)</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Mobile responsive</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Contact form + SEO basics</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>3–5 day delivery</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>2 revision rounds</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Free deployment</li>
+                </ul>
+                <a href="#contact" class="btn-shine block text-center gradient-gold-bg text-dark-900 font-semibold px-6 py-3.5 rounded-full transition-all duration-300 text-sm uppercase tracking-[0.1em] hover:shadow-lg hover:shadow-gold-400/20">Get Started</a>
+            </div>
+            <div class="reveal reveal-delay-3 luxury-card bg-dark-400/40 border border-white/[0.04] rounded-2xl p-8 lg:p-9">
+                <div class="text-[11px] text-gray-500 uppercase tracking-[0.25em] mb-4">Premium</div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-4xl font-serif font-light text-white">$1K</span>
+                    <span class="text-gray-600 text-sm font-light">+</span>
+                </div>
+                <p class="text-[11px] text-gray-600 uppercase tracking-[0.2em] mb-8">One-time payment</p>
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent mb-8"></div>
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Fully custom website</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Advanced animations</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>SaaS / Dashboard UI</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>5–7 day delivery</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Unlimited revisions</li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400 font-light"><i data-lucide="check" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>Deployment + support</li>
+                </ul>
+                <a href="#contact" class="block text-center border border-gold-400/20 hover:border-gold-400/40 text-gold-200 font-medium px-6 py-3.5 rounded-full transition-all duration-500 text-sm uppercase tracking-[0.1em] hover:bg-gold-400/5">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- TECH STACK -->
+<section class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <div class="reveal">
+                <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">Technologies</span>
+                <div class="gold-line mx-auto mt-4 mb-8"></div>
+            </div>
+            <h2 class="reveal reveal-delay-1 text-3xl md:text-4xl font-serif font-light">Tools of the <span class="italic gradient-gold">Craft</span></h2>
+        </div>
+        <div class="reveal reveal-delay-2 flex flex-wrap justify-center gap-3">
+            <div class="bg-dark-400/50 border border-white/[0.04] px-6 py-3 rounded-xl text-sm text-gray-400 hover:border-gold-400/20 hover:text-gold-300 transition-all duration-500 font-light">HTML5</div>
+            <div class="bg-dark-400/50 border border-white/[0.04] px-6 py-3 rounded-xl text-sm text-gray-400 hover:border-gold-400/20 hover:text-gold-300 transition-all duration-500 font-light">JavaScript</div>
+            <div class="bg-dark-400/50 border border-white/[0.04] px-6 py-3 rounded-xl text-sm text-gray-400 hover:border-gold-400/20 hover:text-gold-300 transition-all duration-500 font-light">Tailwind CSS</div>
+            <div class="bg-dark-400/50 border border-white/[0.04] px-6 py-3 rounded-xl text-sm text-gray-400 hover:border-gold-400/20 hover:text-gold-300 transition-all duration-500 font-light">Next.js</div>
+            <div class="bg-dark-400/50 border border-white/[0.04] px-6 py-3 rounded-xl text-sm text-gray-400 hover:border-gold-400/20 hover:text-gold-300 transition-all duration-500 font-light">Figma</div>
+        </div>
+    </div>
+</section>
+
+<div class="luxury-divider max-w-6xl mx-auto"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="py-28 px-6">
+    <div class="max-w-3xl mx-auto">
+        <div class="reveal relative">
+            <div class="bg-dark-300 border border-gold-400/10 rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-16 h-16 border-t border-l border-gold-400/20 rounded-tl-3xl"></div>
+                <div class="absolute top-0 right-0 w-16 h-16 border-t border-r border-gold-400/20 rounded-tr-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-16 h-16 border-b border-l border-gold-400/20 rounded-bl-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-16 h-16 border-b border-r border-gold-400/20 rounded-br-3xl"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gold-400/[0.03] rounded-full blur-[80px]"></div>
+                <div class="relative z-10">
+                    <span class="text-[11px] text-gold-400 uppercase tracking-[0.3em]">Contact</span>
+                    <div class="gold-line mx-auto mt-4 mb-8"></div>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-serif font-light mb-5">
+                        Let's Create<br><span class="italic gradient-gold">Together</span>
+                    </h2>
+                    <p class="text-gray-500 mb-10 max-w-md mx-auto font-light leading-relaxed">Have a vision? I'd love to bring it to life. Reach out and let's discuss your next project.</p>
+                    <a href="mailto:your.email@gmail.com" class="btn-shine inline-flex items-center gap-3 gradient-gold-bg text-dark-900 font-semibold px-10 py-4 rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-gold-400/20 text-sm uppercase tracking-[0.1em]">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        agmssaura@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 px-6 border-t border-white/[0.03]">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <span class="font-serif gradient-gold text-lg font-medium">AGMSS</span>
+            <span class="text-[11px] text-gray-600">© 2025</span>
+        </div>
+        <div class="flex gap-8">
+            <a href="#about" class="text-[12px] text-gray-600 hover:text-gold-300 transition-colors duration-300 uppercase tracking-[0.15em]">About</a>
+            <a href="#services" class="text-[12px] text-gray-600 hover:text-gold-300 transition-colors duration-300 uppercase tracking-[0.15em]">Services</a>
+            <a href="#projects" class="text-[12px] text-gray-600 hover:text-gold-300 transition-colors duration-300 uppercase tracking-[0.15em]">Work</a>
+            <a href="#contact" class="text-[12px] text-gray-600 hover:text-gold-300 transition-colors duration-300 uppercase tracking-[0.15em]">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    lucide.createIcons();
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('navbar-scrolled', window.scrollY > 50));
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    const cursorGlow = document.getElementById('cursorGlow');
+    if (window.innerWidth > 1024) {
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+    }
+    const particlesContainer = document.getElementById('particles');
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        particle.style.width = (Math.random() * 2 + 1) + 'px';
+        particle.style.height = particle.style.width;
+        particlesContainer.appendChild(particle);
+        setTimeout(() => particle.remove(), 18000);
+    }
+    setInterval(createParticle, 800);
+    for (let i = 0; i < 10; i++) setTimeout(createParticle, i * 200);
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+
+</body>
+</html>
